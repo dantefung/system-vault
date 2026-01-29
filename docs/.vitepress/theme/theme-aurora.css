@@ -1,0 +1,733 @@
+/**
+ * Aurora Theme - 极光主题
+ * 渐变色彩 + 现代设计 + 流动美学
+ */
+
+.theme-aurora {
+    /* ========== Color Palette ========== */
+    --aurora-primary: #667eea;
+    --aurora-primary-light: #818cf8;
+    --aurora-primary-dark: #4f46e5;
+    --aurora-secondary: #f093fb;
+    --aurora-accent: #4facfe;
+    --aurora-success: #06b6d4;
+    --aurora-warning: #fbbf24;
+    --aurora-error: #f43f5e;
+
+    /* Gradient Colors */
+    --aurora-gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --aurora-gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    --aurora-gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+    --aurora-gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+    --aurora-gradient-hero: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+
+    /* Background Colors */
+    --aurora-bg-primary: #0f0f23;
+    --aurora-bg-secondary: #1a1a2e;
+    --aurora-bg-tertiary: #16213e;
+    --aurora-bg-elevated: #1f2937;
+    --aurora-bg-glass: rgba(26, 26, 46, 0.8);
+
+    /* Text Colors */
+    --aurora-text-primary: #f8fafc;
+    --aurora-text-secondary: #cbd5e1;
+    --aurora-text-tertiary: #94a3b8;
+    --aurora-text-inverse: #0f0f23;
+
+    /* Border Colors */
+    --aurora-border-primary: rgba(102, 126, 234, 0.3);
+    --aurora-border-secondary: rgba(148, 163, 184, 0.1);
+    --aurora-border-glow: rgba(102, 126, 234, 0.5);
+
+    /* Shadow & Glow */
+    --aurora-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
+    --aurora-shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --aurora-shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --aurora-glow-primary: 0 0 30px rgba(102, 126, 234, 0.4);
+    --aurora-glow-secondary: 0 0 30px rgba(240, 147, 251, 0.4);
+
+    /* ========== VitePress Variable Overrides ========== */
+
+    /* Colors */
+    --vp-c-brand-1: var(--aurora-primary);
+    --vp-c-brand-2: var(--aurora-primary-light);
+    --vp-c-brand-3: var(--aurora-primary-dark);
+    --vp-c-brand-soft: rgba(102, 126, 234, 0.14);
+
+    /* Background */
+    --vp-c-bg: var(--aurora-bg-primary);
+    --vp-c-bg-alt: var(--aurora-bg-secondary);
+    --vp-c-bg-elv: var(--aurora-bg-elevated);
+    --vp-c-bg-soft: var(--aurora-bg-tertiary);
+
+    /* Text */
+    --vp-c-text-1: var(--aurora-text-primary);
+    --vp-c-text-2: var(--aurora-text-secondary);
+    --vp-c-text-3: var(--aurora-text-tertiary);
+
+    /* Borders */
+    --vp-c-border: var(--aurora-border-secondary);
+    --vp-c-divider: var(--aurora-border-secondary);
+    --vp-c-gutter: var(--aurora-border-primary);
+
+    /* Component specific */
+    --vp-button-brand-bg: var(--aurora-primary);
+    --vp-button-brand-text: #ffffff;
+    --vp-button-brand-hover-bg: var(--aurora-primary-light);
+    --vp-button-brand-active-bg: var(--aurora-primary-dark);
+
+    /* Code blocks */
+    --vp-code-bg: var(--aurora-bg-tertiary);
+    --vp-code-block-bg: var(--aurora-bg-secondary);
+
+    /* Sidebar */
+    --vp-sidebar-bg-color: var(--aurora-bg-secondary);
+
+    /* Nav */
+    --vp-nav-bg-color: var(--aurora-bg-glass);
+}
+
+/* ========== Global Styles ========== */
+
+.theme-aurora {
+    background: var(--aurora-bg-primary);
+    position: relative;
+}
+
+/* Animated Aurora Background */
+.theme-aurora::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(ellipse at 20% 30%, rgba(102, 126, 234, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 70%, rgba(240, 147, 251, 0.15) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 50%, rgba(79, 172, 254, 0.1) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+    animation: aurora-shift 20s ease-in-out infinite;
+}
+
+@keyframes aurora-shift {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scale(1.1) rotate(5deg);
+    }
+}
+
+.theme-aurora .VPDoc {
+    position: relative;
+    z-index: 1;
+}
+
+/* ========== Typography ========== */
+
+.theme-aurora h1 {
+    background: var(--aurora-gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+    font-size: 2.75rem;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    position: relative;
+    animation: aurora-glow-pulse 4s ease-in-out infinite;
+}
+
+.theme-aurora h2 {
+    background: var(--aurora-gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    font-size: 2rem;
+    margin-top: 3rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid transparent;
+    border-image: var(--aurora-gradient-1) 1;
+    position: relative;
+}
+
+.theme-aurora h3 {
+    color: #90b5ff;
+    font-weight: 600;
+    font-size: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 1rem;
+}
+
+.theme-aurora h4 {
+    color: var(--aurora-text-secondary);
+    font-weight: 600;
+    font-size: 1.25rem;
+}
+
+/* ========== Links ========== */
+
+.theme-aurora a {
+    color: #60d5ff;
+    text-decoration: none;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.theme-aurora a:hover {
+    color: #90e5ff;
+    text-shadow: 0 0 8px rgba(96, 213, 255, 0.5);
+}
+
+.theme-aurora a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--aurora-gradient-3);
+    transition: width 0.3s ease;
+    border-radius: 2px;
+}
+
+.theme-aurora a:hover::after {
+    width: 100%;
+}
+
+/* ========== Code Blocks ========== */
+
+.theme-aurora div[class*='language-'] {
+    background: var(--aurora-bg-secondary);
+    border: 1px solid var(--aurora-border-primary);
+    border-radius: 12px;
+    box-shadow: var(--aurora-shadow-md), var(--aurora-glow-primary);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.theme-aurora div[class*='language-']::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--aurora-gradient-1);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.theme-aurora div[class*='language-']:hover::before {
+    opacity: 1;
+}
+
+.theme-aurora div[class*='language-']:hover {
+    border-color: var(--aurora-primary);
+    box-shadow: var(--aurora-shadow-lg), 0 0 40px rgba(102, 126, 234, 0.5);
+    transform: translateY(-2px);
+}
+
+.theme-aurora div[class*='language-'] code {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+/* Inline code */
+.theme-aurora code {
+    background: var(--aurora-bg-tertiary);
+    color: #60d5ff;
+    padding: 0.2em 0.5em;
+    border-radius: 6px;
+    font-size: 0.9em;
+    border: 1px solid var(--aurora-border-primary);
+    font-weight: 600;
+}
+
+/* ========== Buttons ========== */
+
+.theme-aurora .VPButton {
+    border-radius: 10px;
+    font-weight: 600;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.theme-aurora .VPButton.brand {
+    background: var(--aurora-gradient-1);
+    border: none;
+    box-shadow: var(--aurora-glow-primary);
+    color: #ffffff !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.theme-aurora .VPButton.brand:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 40px rgba(102, 126, 234, 0.6);
+}
+
+.theme-aurora .VPButton.brand::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.6s;
+}
+
+.theme-aurora .VPButton.brand:hover::before {
+    left: 100%;
+}
+
+/* ========== Cards & Containers ========== */
+
+.theme-aurora .vp-doc div[class*='tip'],
+.theme-aurora .vp-doc div[class*='warning'],
+.theme-aurora .vp-doc div[class*='danger'],
+.theme-aurora .vp-doc div[class*='info'] {
+    background: var(--aurora-bg-glass);
+    backdrop-filter: blur(20px);
+    border-radius: 12px;
+    border: 1px solid var(--aurora-border-primary);
+    box-shadow: var(--aurora-shadow-md);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.theme-aurora .vp-doc div[class*='tip']::before,
+.theme-aurora .vp-doc div[class*='warning']::before,
+.theme-aurora .vp-doc div[class*='danger']::before,
+.theme-aurora .vp-doc div[class*='info']::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+}
+
+.theme-aurora .vp-doc .tip::before {
+    background: var(--aurora-gradient-4);
+}
+
+.theme-aurora .vp-doc .warning::before {
+    background: var(--aurora-gradient-2);
+}
+
+.theme-aurora .vp-doc .danger::before {
+    background: linear-gradient(135deg, #f43f5e 0%, #dc2626 100%);
+}
+
+.theme-aurora .vp-doc .info::before {
+    background: var(--aurora-gradient-3);
+}
+
+/* ========== Navigation ========== */
+
+.theme-aurora .VPNav {
+    background: rgba(15, 15, 35, 0.95) !important;
+    /* Darker, more solid background */
+    backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid rgba(0, 242, 254, 0.2);
+    /* Cyan border */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+.theme-aurora .VPNavBar {
+    background: transparent;
+}
+
+.theme-aurora .VPNavBarTitle .title {
+    color: var(--aurora-text-primary);
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+    text-shadow: 0 0 20px rgba(102, 126, 234, 0.5);
+}
+
+/* Navigation Menu Items - High Contrast */
+.theme-aurora .VPNavBarMenu .VPLink {
+    color: #e2e8f0 !important;
+    /* Bright Grey/White */
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.theme-aurora .VPNavBarMenu .VPLink:hover {
+    color: #00f2fe !important;
+    /* Neon Cyan */
+    text-shadow: 0 0 10px rgba(0, 242, 254, 0.6);
+    background: rgba(0, 242, 254, 0.05);
+    border-radius: 6px;
+}
+
+.theme-aurora .VPNavBarMenu .active {
+    color: #00f2fe !important;
+    font-weight: 700;
+    text-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+}
+
+/* Social Links (GitHub, etc.) - Transparent Neon Style */
+.theme-aurora .VPSocialLink {
+    color: #00f2fe !important;
+    /* Bright Cyan Neon */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    background: transparent !important;
+    padding: 4px;
+    margin: 0 4px;
+}
+
+.theme-aurora .VPSocialLink svg {
+    fill: #00f2fe !important;
+    color: #00f2fe !important;
+    opacity: 1 !important;
+    transition: all 0.3s ease;
+    filter: drop-shadow(0 0 5px rgba(0, 242, 254, 0.5));
+}
+
+.theme-aurora .VPSocialLink:hover {
+    background: transparent !important;
+    transform: translateY(-2px) scale(1.1);
+}
+
+.theme-aurora .VPSocialLink:hover svg {
+    fill: #ffffff !important;
+    color: #ffffff !important;
+    filter: drop-shadow(0 0 12px rgba(0, 242, 254, 0.8));
+}
+
+.theme-aurora .VPNavBarExtra .VPSocialLinks .icon {
+    fill: #00f2fe !important;
+    opacity: 1 !important;
+}
+
+/* Mobile Menu Hamburger Icon - Neon Style */
+.theme-aurora .VPNavBarHamburger {
+    padding-top: 2px;
+    background: rgba(26, 26, 46, 0.8);
+    border-radius: 8px;
+}
+
+.theme-aurora .VPNavBarHamburger .container .top,
+.theme-aurora .VPNavBarHamburger .container .middle,
+.theme-aurora .VPNavBarHamburger .container .bottom {
+    background-color: #00f2fe !important;
+    height: 2px !important;
+    opacity: 1 !important;
+    box-shadow: 0 0 5px rgba(0, 242, 254, 0.5);
+}
+
+.theme-aurora .VPNavBarHamburger:hover .container .top,
+.theme-aurora .VPNavBarHamburger:hover .container .middle,
+.theme-aurora .VPNavBarHamburger:hover .container .bottom {
+    background-color: #ffffff !important;
+    box-shadow: 0 0 8px rgba(0, 242, 254, 0.8);
+}
+
+.theme-aurora .VPSidebar {
+    background: var(--aurora-bg-secondary);
+    border-right: 1px solid var(--aurora-border-primary);
+    backdrop-filter: blur(10px);
+}
+
+.theme-aurora .VPSidebarItem.is-active .link {
+    color: var(--aurora-primary-light) !important;
+    background: var(--aurora-bg-tertiary);
+    border-left: 3px solid transparent;
+    border-image: var(--aurora-gradient-1) 1;
+    box-shadow: var(--aurora-glow-primary);
+    font-weight: 600;
+}
+
+/* Mobile Menu Hamburger Icon */
+.theme-aurora .VPNavBarHamburger {
+    padding-top: 2px;
+}
+
+.theme-aurora .VPNavBarHamburger .container .top,
+.theme-aurora .VPNavBarHamburger .container .middle,
+.theme-aurora .VPNavBarHamburger .container .bottom {
+    background-color: var(--aurora-text-primary) !important;
+    box-shadow: 0 0 2px rgba(102, 126, 234, 0.5);
+}
+
+.theme-aurora .VPNavBarHamburger:hover .container .top,
+.theme-aurora .VPNavBarHamburger:hover .container .middle,
+.theme-aurora .VPNavBarHamburger:hover .container .bottom {
+    background-color: #60d5ff !important;
+    box-shadow: 0 0 4px #60d5ff;
+}
+
+/* Search Box Optimization */
+.theme-aurora .VPNavBarSearch {
+    background-color: rgba(26, 26, 46, 0.6) !important;
+    border: 1px solid rgba(102, 126, 234, 0.3) !important;
+}
+
+.theme-aurora .DocSearch-Button {
+    background-color: transparent !important;
+}
+
+.theme-aurora .DocSearch-Button-Placeholder {
+    color: var(--aurora-text-secondary) !important;
+}
+
+.theme-aurora .DocSearch-Search-Icon {
+    color: var(--aurora-text-primary) !important;
+}
+
+.theme-aurora .VPSidebarItem .link:hover {
+    background: var(--aurora-bg-tertiary);
+    color: #90b5ff;
+}
+
+/* ========== Tables ========== */
+
+.theme-aurora table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--aurora-border-primary);
+    box-shadow: var(--aurora-shadow-md);
+}
+
+.theme-aurora thead {
+    background: var(--aurora-gradient-1);
+}
+
+.theme-aurora th {
+    color: #ffffff;
+    font-weight: 600;
+    padding: 1rem;
+    border-bottom: 2px solid var(--aurora-border-primary);
+    text-align: left;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.theme-aurora td {
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid var(--aurora-border-secondary);
+}
+
+.theme-aurora tbody tr:hover {
+    background: var(--aurora-bg-tertiary);
+}
+
+.theme-aurora tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ========== Blockquotes ========== */
+
+.theme-aurora blockquote {
+    background: var(--aurora-bg-glass);
+    backdrop-filter: blur(10px);
+    border-left: 4px solid transparent;
+    border-image: var(--aurora-gradient-1) 1;
+    padding: 1.5rem;
+    margin: 2rem 0;
+    border-radius: 0 12px 12px 0;
+    box-shadow: var(--aurora-shadow-sm);
+    position: relative;
+}
+
+.theme-aurora blockquote::before {
+    content: '"';
+    position: absolute;
+    top: -0.5rem;
+    left: 1rem;
+    font-size: 4rem;
+    background: var(--aurora-gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    opacity: 0.3;
+    line-height: 1;
+}
+
+/* ========== Scrollbar ========== */
+
+.theme-aurora ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+.theme-aurora ::-webkit-scrollbar-track {
+    background: var(--aurora-bg-secondary);
+}
+
+.theme-aurora ::-webkit-scrollbar-thumb {
+    background: var(--aurora-gradient-1);
+    border-radius: 5px;
+}
+
+.theme-aurora ::-webkit-scrollbar-thumb:hover {
+    background: var(--aurora-gradient-2);
+}
+
+/* ========== Animations ========== */
+
+@keyframes aurora-glow-pulse {
+
+    0%,
+    100% {
+        filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.3));
+    }
+
+    50% {
+        filter: drop-shadow(0 0 40px rgba(240, 147, 251, 0.5));
+    }
+}
+
+@keyframes aurora-float {
+
+    0%,
+    100% {
+        transform: translateY(0) rotate(0deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+}
+
+/* ========== Home Page Hero ========== */
+
+.theme-aurora .VPHero {
+    background: radial-gradient(ellipse at 50% 0%, rgba(102, 126, 234, 0.2) 0%, transparent 60%);
+    position: relative;
+}
+
+.theme-aurora .VPHero .name {
+    background: var(--aurora-gradient-hero);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: aurora-glow-pulse 4s ease-in-out infinite;
+    font-size: 4rem;
+    font-weight: 800;
+}
+
+.theme-aurora .VPHero .tagline {
+    color: var(--aurora-text-secondary);
+    font-size: 1.5rem;
+    margin-top: 1rem;
+}
+
+/* ========== Footer ========== */
+
+.theme-aurora .VPFooter {
+    background: var(--aurora-bg-secondary);
+    border-top: 1px solid var(--aurora-border-primary);
+}
+
+/* ========== Search ========== */
+
+.theme-aurora .VPNavBarSearch {
+    background: var(--aurora-bg-tertiary);
+    border: 1px solid var(--aurora-border-primary);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.theme-aurora .VPNavBarSearch:hover {
+    border-color: var(--aurora-primary);
+    box-shadow: var(--aurora-glow-primary);
+}
+
+/* ========== Lists ========== */
+
+/* Theme Switcher Integration Style */
+.theme-aurora .theme-toggle-btn {
+    background: rgba(26, 26, 46, 0.6) !important;
+    border: 1px solid rgba(102, 126, 234, 0.3) !important;
+    color: var(--aurora-text-primary) !important;
+    box-shadow: 0 0 10px rgba(102, 126, 234, 0.1);
+}
+
+.theme-aurora .theme-toggle-btn:hover {
+    background: rgba(46, 46, 76, 0.8) !important;
+    border-color: #60d5ff !important;
+    color: #60d5ff !important;
+    box-shadow: 0 0 15px rgba(96, 213, 255, 0.3) !important;
+}
+
+.theme-aurora .theme-dropdown {
+    background: var(--aurora-bg-secondary) !important;
+    border: 1px solid var(--aurora-border-primary) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(102, 126, 234, 0.2) !important;
+}
+
+.theme-aurora .theme-option:hover {
+    background: var(--aurora-bg-tertiary) !important;
+    border-color: var(--aurora-primary) !important;
+}
+
+.theme-aurora ul>li::marker {
+    color: var(--aurora-primary);
+}
+
+.theme-aurora ol>li::marker {
+    background: var(--aurora-gradient-1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* ========== Horizontal Rule ========== */
+
+.theme-aurora hr {
+    border: none;
+    height: 2px;
+    background: var(--aurora-gradient-1);
+    margin: 3rem 0;
+    border-radius: 2px;
+    opacity: 0.3;
+}
+
+/* ========== Mobile Responsive ========== */
+
+@media (max-width: 768px) {
+    .theme-aurora h1 {
+        font-size: 2rem;
+    }
+
+    .theme-aurora h2 {
+        font-size: 1.5rem;
+    }
+
+    .theme-aurora .VPHero .name {
+        font-size: 2.5rem;
+    }
+}
+
+/* ========== Special Effects ========== */
+
+.theme-aurora .vp-doc img {
+    border-radius: 12px;
+    box-shadow: var(--aurora-shadow-lg);
+    transition: all 0.3s ease;
+}
+
+.theme-aurora .vp-doc img:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 40px rgba(102, 126, 234, 0.4);
+}

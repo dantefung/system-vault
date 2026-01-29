@@ -1,12 +1,18 @@
 <script setup>
 import DefaultTheme from "vitepress/theme"
 import Giscus from '@giscus/vue'
+import ThemeSwitcher from './ThemeSwitcher.vue'
 
 const { Layout } = DefaultTheme
 </script>
 
 <template>
   <Layout>
+    <!-- Theme Switcher in Navigation Bar -->
+    <template #nav-bar-content-after>
+      <ThemeSwitcher />
+    </template>
+    
     <template #doc-after>
       <!-- <div class="donation">
         <div>

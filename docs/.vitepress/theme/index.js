@@ -6,6 +6,8 @@ import DefaultTheme from 'vitepress/theme'
 import MyLayout from './MyLayout.vue'
 import './markmap.css'
 import './fonts.css'
+import './theme-aurora.css'
+import './theme-elegant-scholar.css'
 
 export default {
   ...DefaultTheme,
@@ -21,9 +23,9 @@ export default {
     // Load fonts according to build-time env (VITE_FONT_SOURCE, VITE_FONT_VARIANT)
     const source = import.meta.env.VITE_FONT_SOURCE || 'local'
     if (source === 'local') {
-      import('./fonts-local.js').then(m => m.setupLocalFonts?.()).catch(() => {})
+      import('./fonts-local.js').then(m => m.setupLocalFonts?.()).catch(() => { })
     } else {
-      import('./fonts-cdn.js').then(m => m.setupCdnFonts?.()).catch(() => {})
+      import('./fonts-cdn.js').then(m => m.setupCdnFonts?.()).catch(() => { })
     }
     const init = () => import('./markmap.js').then(m => m.initMarkmap());
     if (document.readyState === 'loading') {

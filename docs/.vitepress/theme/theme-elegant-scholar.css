@@ -1,0 +1,591 @@
+/**
+ * Elegant Scholar Theme - 优雅学院风
+ * 温暖舒适 + 阅读优先 + 经典现代
+ */
+
+.theme-elegant-scholar {
+    /* ========== Color Palette - Light Mode ========== */
+    --es-primary: #6b7c4d;
+    --es-primary-light: #8a9d6a;
+    --es-primary-dark: #4d5a37;
+    --es-secondary: #d97706;
+    --es-secondary-light: #f59e0b;
+    --es-accent: #0369a1;
+    --es-success: #059669;
+    --es-warning: #d97706;
+    --es-error: #dc2626;
+
+    /* Background Colors - Light */
+    --es-bg-primary: #faf8f5;
+    --es-bg-secondary: #f5f3f0;
+    --es-bg-tertiary: #ebe8e3;
+    --es-bg-elevated: #ffffff;
+    --es-bg-paper: #fffef9;
+
+    /* Text Colors - Light */
+    --es-text-primary: #2c2416;
+    --es-text-secondary: #5c5346;
+    --es-text-tertiary: #8c8579;
+    --es-text-inverse: #faf8f5;
+
+    /* Border Colors */
+    --es-border-primary: #d4cfc4;
+    --es-border-secondary: #e8e4dd;
+    --es-border-accent: #6b7c4d;
+
+    /* Shadow */
+    --es-shadow-sm: 0 1px 3px rgba(44, 36, 22, 0.08);
+    --es-shadow-md: 0 4px 12px rgba(44, 36, 22, 0.1);
+    --es-shadow-lg: 0 8px 24px rgba(44, 36, 22, 0.12);
+
+    /* ========== VitePress Variable Overrides ========== */
+
+    /* Colors */
+    --vp-c-brand-1: var(--es-primary);
+    --vp-c-brand-2: var(--es-primary-light);
+    --vp-c-brand-3: var(--es-primary-dark);
+    --vp-c-brand-soft: rgba(107, 124, 77, 0.14);
+
+    /* Background */
+    --vp-c-bg: var(--es-bg-primary);
+    --vp-c-bg-alt: var(--es-bg-secondary);
+    --vp-c-bg-elv: var(--es-bg-elevated);
+    --vp-c-bg-soft: var(--es-bg-tertiary);
+
+    /* Text */
+    --vp-c-text-1: var(--es-text-primary);
+    --vp-c-text-2: var(--es-text-secondary);
+    --vp-c-text-3: var(--es-text-tertiary);
+
+    /* Borders */
+    --vp-c-border: var(--es-border-secondary);
+    --vp-c-divider: var(--es-border-primary);
+    --vp-c-gutter: var(--es-border-accent);
+
+    /* Component specific */
+    --vp-button-brand-bg: var(--es-primary);
+    --vp-button-brand-text: var(--es-text-inverse);
+    --vp-button-brand-hover-bg: var(--es-primary-light);
+    --vp-button-brand-active-bg: var(--es-primary-dark);
+
+    /* Code blocks */
+    --vp-code-bg: var(--es-bg-tertiary);
+    --vp-code-block-bg: var(--es-bg-secondary);
+
+    /* Sidebar */
+    --vp-sidebar-bg-color: var(--es-bg-elevated);
+
+    /* Nav */
+    --vp-nav-bg-color: rgba(250, 248, 245, 0.9);
+}
+
+/* ========== Dark Mode Colors ========== */
+
+.theme-elegant-scholar.dark {
+    /* Background Colors - Dark */
+    --es-bg-primary: #1a1612;
+    --es-bg-secondary: #252018;
+    --es-bg-tertiary: #2f2920;
+    --es-bg-elevated: #332d24;
+    --es-bg-paper: #1f1b16;
+
+    /* Text Colors - Dark */
+    --es-text-primary: #e8e4dd;
+    --es-text-secondary: #b8b0a3;
+    --es-text-tertiary: #8c8579;
+    --es-text-inverse: #1a1612;
+
+    /* Adjusted colors for dark mode */
+    --es-primary: #8a9d6a;
+    --es-primary-light: #a3b584;
+    --es-primary-dark: #6b7c4d;
+    --es-secondary: #f59e0b;
+    --es-accent: #38bdf8;
+
+    /* Border Colors - Dark */
+    --es-border-primary: #3d3529;
+    --es-border-secondary: #2f2920;
+    --es-border-accent: #8a9d6a;
+
+    /* Shadow - Dark */
+    --es-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --es-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.4);
+    --es-shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.5);
+
+    /* VitePress overrides for dark mode */
+    --vp-c-bg: var(--es-bg-primary);
+    --vp-c-bg-alt: var(--es-bg-secondary);
+    --vp-c-bg-elv: var(--es-bg-elevated);
+    --vp-nav-bg-color: rgba(26, 22, 18, 0.9);
+}
+
+/* ========== Global Styles ========== */
+
+.theme-elegant-scholar {
+    font-family: 'Georgia', 'Noto Serif SC', 'Source Han Serif SC', serif;
+    line-height: 1.8;
+    letter-spacing: 0.01em;
+}
+
+.theme-elegant-scholar .VPDoc {
+    background: var(--es-bg-primary);
+    max-width: 48rem;
+    margin: 0 auto;
+}
+
+/* ========== Typography ========== */
+
+.theme-elegant-scholar h1,
+.theme-elegant-scholar h2,
+.theme-elegant-scholar h3,
+.theme-elegant-scholar h4 {
+    font-family: 'Playfair Display', 'Noto Serif SC', serif;
+    color: var(--es-text-primary);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.3;
+}
+
+.theme-elegant-scholar h1 {
+    font-size: 2.75rem;
+    margin-bottom: 1.5rem;
+    margin-top: 2rem;
+    position: relative;
+    padding-bottom: 1rem;
+}
+
+.theme-elegant-scholar h1::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 4rem;
+    height: 3px;
+    background: linear-gradient(90deg, var(--es-primary), transparent);
+    border-radius: 2px;
+}
+
+.theme-elegant-scholar h2 {
+    font-size: 2rem;
+    margin-top: 3.5rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid var(--es-border-primary);
+    position: relative;
+}
+
+.theme-elegant-scholar h2::before {
+    content: '§';
+    position: absolute;
+    left: -1.5rem;
+    color: var(--es-primary);
+    opacity: 0.5;
+    font-size: 1.5rem;
+}
+
+.theme-elegant-scholar h3 {
+    font-size: 1.5rem;
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--es-primary-dark);
+}
+
+.theme-elegant-scholar h4 {
+    font-size: 1.25rem;
+    margin-top: 2rem;
+    margin-bottom: 0.875rem;
+    color: var(--es-text-secondary);
+}
+
+.theme-elegant-scholar p {
+    font-family: 'Inter', 'Noto Sans SC', sans-serif;
+    margin-bottom: 1.5rem;
+    line-height: 1.9;
+    text-align: justify;
+    hyphens: auto;
+}
+
+.theme-elegant-scholar .lead {
+    font-size: 1.25rem;
+    color: var(--es-text-secondary);
+    font-style: italic;
+    margin-bottom: 2rem;
+    padding-left: 1rem;
+    border-left: 3px solid var(--es-primary);
+}
+
+/* ========== Links ========== */
+
+.theme-elegant-scholar a {
+    color: var(--es-accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.theme-elegant-scholar a:hover {
+    color: var(--es-primary);
+    border-bottom-color: var(--es-primary);
+}
+
+/* ========== Code Blocks ========== */
+
+.theme-elegant-scholar div[class*='language-'] {
+    background: var(--es-bg-secondary);
+    border: 1px solid var(--es-border-primary);
+    border-radius: 6px;
+    box-shadow: var(--es-shadow-sm);
+    margin: 1.5rem 0;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+.theme-elegant-scholar div[class*='language-'] code {
+    font-size: 0.875rem;
+    line-height: 1.7;
+}
+
+/* Inline code */
+.theme-elegant-scholar code {
+    background: var(--es-bg-tertiary);
+    color: var(--es-secondary);
+    padding: 0.2em 0.4em;
+    border-radius: 3px;
+    font-size: 0.9em;
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    border: 1px solid var(--es-border-secondary);
+}
+
+/* ========== Blockquotes ========== */
+
+.theme-elegant-scholar blockquote {
+    background: var(--es-bg-paper);
+    border-left: 4px solid var(--es-primary);
+    padding: 1.5rem 1.5rem 1.5rem 2rem;
+    margin: 2rem 0;
+    border-radius: 0 6px 6px 0;
+    box-shadow: var(--es-shadow-sm);
+    font-style: italic;
+    color: var(--es-text-secondary);
+    position: relative;
+}
+
+.theme-elegant-scholar blockquote::before {
+    content: '"';
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    font-size: 3rem;
+    color: var(--es-primary);
+    opacity: 0.2;
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+}
+
+.theme-elegant-scholar blockquote p {
+    margin-bottom: 0.5rem;
+}
+
+/* ========== Lists ========== */
+
+.theme-elegant-scholar ul,
+.theme-elegant-scholar ol {
+    padding-left: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.theme-elegant-scholar li {
+    margin-bottom: 0.5rem;
+    line-height: 1.8;
+}
+
+.theme-elegant-scholar ul>li::marker {
+    color: var(--es-primary);
+}
+
+.theme-elegant-scholar ol>li::marker {
+    color: var(--es-primary);
+    font-weight: 600;
+}
+
+/* ========== Buttons ========== */
+
+.theme-elegant-scholar .VPButton {
+    border-radius: 6px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    transition: all 0.2s ease;
+    letter-spacing: 0.02em;
+}
+
+.theme-elegant-scholar .VPButton.brand {
+    background: var(--es-primary);
+    border: none;
+    box-shadow: var(--es-shadow-sm);
+}
+
+.theme-elegant-scholar .VPButton.brand:hover {
+    background: var(--es-primary-light);
+    box-shadow: var(--es-shadow-md);
+    transform: translateY(-1px);
+}
+
+.theme-elegant-scholar .VPButton.alt {
+    border: 2px solid var(--es-primary);
+    color: var(--es-primary);
+    background: transparent;
+}
+
+.theme-elegant-scholar .VPButton.alt:hover {
+    background: var(--es-primary);
+    color: var(--es-text-inverse);
+}
+
+/* ========== Cards & Containers ========== */
+
+.theme-elegant-scholar .vp-doc div[class*='tip'],
+.theme-elegant-scholar .vp-doc div[class*='warning'],
+.theme-elegant-scholar .vp-doc div[class*='danger'],
+.theme-elegant-scholar .vp-doc div[class*='info'] {
+    background: var(--es-bg-elevated);
+    border-radius: 8px;
+    border: 1px solid var(--es-border-primary);
+    box-shadow: var(--es-shadow-sm);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+}
+
+.theme-elegant-scholar .vp-doc .tip {
+    border-left: 4px solid var(--es-success);
+    background: var(--es-bg-paper);
+}
+
+.theme-elegant-scholar .vp-doc .warning {
+    border-left: 4px solid var(--es-warning);
+    background: var(--es-bg-paper);
+}
+
+.theme-elegant-scholar .vp-doc .danger {
+    border-left: 4px solid var(--es-error);
+    background: var(--es-bg-paper);
+}
+
+.theme-elegant-scholar .vp-doc .info {
+    border-left: 4px solid var(--es-accent);
+    background: var(--es-bg-paper);
+}
+
+/* ========== Navigation ========== */
+
+.theme-elegant-scholar .VPNav {
+    background: var(--vp-nav-bg-color) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--es-border-primary);
+    box-shadow: var(--es-shadow-sm);
+}
+
+.theme-elegant-scholar .VPNavBarTitle .title {
+    font-family: 'Playfair Display', serif;
+    color: var(--es-primary);
+    font-weight: 700;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
+}
+
+/* ========== Sidebar ========== */
+
+.theme-elegant-scholar .VPSidebar {
+    background: var(--es-bg-elevated);
+    border-right: 1px solid var(--es-border-primary);
+    font-family: 'Inter', sans-serif;
+}
+
+.theme-elegant-scholar .VPSidebarItem.is-active .link {
+    color: var(--es-primary) !important;
+    background: var(--es-bg-tertiary);
+    border-left: 3px solid var(--es-primary);
+    font-weight: 600;
+}
+
+.theme-elegant-scholar .VPSidebarItem .link:hover {
+    background: var(--es-bg-secondary);
+    color: var(--es-primary-dark);
+}
+
+/* ========== Tables ========== */
+
+.theme-elegant-scholar table {
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 6px;
+    overflow: hidden;
+    border: 1px solid var(--es-border-primary);
+    box-shadow: var(--es-shadow-sm);
+    margin: 2rem 0;
+    width: 100%;
+}
+
+.theme-elegant-scholar thead {
+    background: var(--es-bg-tertiary);
+}
+
+.theme-elegant-scholar th {
+    color: var(--es-primary-dark);
+    font-weight: 700;
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 2px solid var(--es-border-primary);
+    font-family: 'Inter', sans-serif;
+}
+
+.theme-elegant-scholar td {
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid var(--es-border-secondary);
+}
+
+.theme-elegant-scholar tr:last-child td {
+    border-bottom: none;
+}
+
+.theme-elegant-scholar tbody tr:hover {
+    background: var(--es-bg-secondary);
+}
+
+/* ========== Horizontal Rule ========== */
+
+.theme-elegant-scholar hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--es-border-primary), transparent);
+    margin: 3rem 0;
+}
+
+/* ========== Images ========== */
+
+.theme-elegant-scholar img {
+    border-radius: 8px;
+    box-shadow: var(--es-shadow-md);
+    margin: 2rem 0;
+}
+
+/* ========== Scrollbar ========== */
+
+.theme-elegant-scholar ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.theme-elegant-scholar ::-webkit-scrollbar-track {
+    background: var(--es-bg-secondary);
+}
+
+.theme-elegant-scholar ::-webkit-scrollbar-thumb {
+    background: var(--es-primary);
+    border-radius: 4px;
+}
+
+.theme-elegant-scholar ::-webkit-scrollbar-thumb:hover {
+    background: var(--es-primary-dark);
+}
+
+/* ========== Home Page Hero ========== */
+
+.theme-elegant-scholar .VPHero {
+    padding: 4rem 2rem;
+}
+
+.theme-elegant-scholar .VPHero .name {
+    font-family: 'Playfair Display', serif;
+    color: var(--es-primary);
+    font-size: 3.5rem;
+    font-weight: 700;
+}
+
+.theme-elegant-scholar .VPHero .tagline {
+    color: var(--es-text-secondary);
+    font-size: 1.5rem;
+    font-style: italic;
+    font-family: 'Georgia', serif;
+    margin-top: 1rem;
+}
+
+/* ========== Footer ========== */
+
+.theme-elegant-scholar .VPFooter {
+    background: var(--es-bg-secondary);
+    border-top: 1px solid var(--es-border-primary);
+    font-family: 'Inter', sans-serif;
+    color: var(--es-text-tertiary);
+}
+
+/* ========== Search ========== */
+
+.theme-elegant-scholar .VPNavBarSearch {
+    background: var(--es-bg-elevated);
+    border: 1px solid var(--es-border-primary);
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.theme-elegant-scholar .VPNavBarSearch:hover {
+    border-color: var(--es-primary);
+    box-shadow: var(--es-shadow-sm);
+}
+
+/* ========== Reading Experience Enhancements ========== */
+
+.theme-elegant-scholar .vp-doc {
+    font-size: 1.0625rem;
+}
+
+.theme-elegant-scholar .vp-doc p {
+    max-width: 65ch;
+}
+
+/* Drop cap for first paragraph */
+.theme-elegant-scholar .vp-doc>p:first-of-type::first-letter {
+    font-size: 3.5em;
+    font-family: 'Playfair Display', serif;
+    float: left;
+    line-height: 0.9;
+    margin: 0.1em 0.1em 0 0;
+    color: var(--es-primary);
+}
+
+/* ========== Print Styles ========== */
+
+@media print {
+    .theme-elegant-scholar {
+        --es-bg-primary: white;
+        --es-text-primary: black;
+    }
+
+    .theme-elegant-scholar .VPNav,
+    .theme-elegant-scholar .VPSidebar,
+    .theme-elegant-scholar .VPFooter {
+        display: none;
+    }
+}
+
+/* ========== Mobile Responsive ========== */
+
+@media (max-width: 768px) {
+    .theme-elegant-scholar h1 {
+        font-size: 2rem;
+    }
+
+    .theme-elegant-scholar h2 {
+        font-size: 1.5rem;
+    }
+
+    .theme-elegant-scholar .VPHero .name {
+        font-size: 2.5rem;
+    }
+
+    .theme-elegant-scholar .vp-doc p {
+        text-align: left;
+    }
+
+    .theme-elegant-scholar .vp-doc>p:first-of-type::first-letter {
+        font-size: 2.5em;
+    }
+}
